@@ -69,4 +69,4 @@ metadata:
 spec:
   type: service
   lifecycle: experimental
-  owner: user:default/bkuser1
+  owner: user:default/user1
