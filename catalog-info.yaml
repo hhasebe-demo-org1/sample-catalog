@@ -6,7 +6,7 @@ metadata:
     デモンストレーション用のサービスです。
     [利用方法]
     Catalog - Self-service - Import an existing Git repository をクリックし、
-    URL に https://github.com/hiroyha-r/sample-catalog/blob/main/catalog-info.yaml を入力。
+    URL に https://github.com/hhasebe-demo-org1/sample-catalog/blob/main/catalog-info.yaml を入力。
   labels:
     app: sample-blog
   annotations:
@@ -29,7 +29,7 @@ metadata:
 spec:
   type: service
   lifecycle: experimental
-  owner: user:default/bkuser1
+  owner: user:default/user1
 ---
 apiVersion: backstage.io/v1alpha1
 kind: Component
@@ -43,7 +43,7 @@ metadata:
 spec:
   type: service
   lifecycle: experimental
-  owner: user:default/bkuser1
+  owner: user:default/user1
 ---
 apiVersion: backstage.io/v1alpha1
 kind: Component
@@ -57,7 +57,7 @@ metadata:
 spec:
   type: service
   lifecycle: experimental
-  owner: user:default/bkuser1
+  owner: user:default/user1
 ---
 apiVersion: backstage.io/v1alpha1
 kind: Component

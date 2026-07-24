@@ -8,7 +8,7 @@ metadata:
   annotations:
     backstage.io/techdocs-ref: dir:./docs4
 spec:
-  owner: user:default/bkuser1
+  owner: user:default/user1
   type: service
 
   parameters:
@@ -60,7 +60,7 @@ metadata:
   title: Template2
   description: Template 2
 spec:
-  owner: user:default/bkuser1
+  owner: user:default/user1
   type: service
 
   parameters:
@@ -96,7 +96,7 @@ metadata:
   title: Template3
   description: Template 3
 spec:
-  owner: user:default/bkuser1
+  owner: user:default/user1
   type: service
 
   parameters:
