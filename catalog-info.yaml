@@ -76,7 +76,7 @@ spec:
 apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
-  name: sample-techdocs-4
+  name: sample-techdocs-5
   description: 'TechDocs Sample #5'
   annotations:
     backstage.io/techdocs-ref: dir:./docs5
