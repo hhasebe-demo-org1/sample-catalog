@@ -62,6 +62,35 @@ spec:
 apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
+  name: sample-techdocs-4
+  description: 'TechDocs Sample #4'
+  annotations:
+    backstage.io/techdocs-ref: dir:./docs4
+  labels:
+    isPrivate: "true"
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:default/user1
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sample-techdocs-4
+  description: 'TechDocs Sample #5'
+  annotations:
+    backstage.io/techdocs-ref: dir:./docs5
+    backstage.io/techdocs-entity: component:samples/test-techdoc
+  labels:
+    isPrivate: "true"
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:default/user1
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
   name: openssf-demo
   description: 'OpenSSF Demo'
   annotations:
