@@ -6,7 +6,7 @@ metadata:
   title: Template1
   description: Template 1
   annotations:
-    backstage.io/techdocs-ref: dir:./docs4
+    backstage.io/techdocs-ref: component:default/sample-techdocs-4
 spec:
   owner: user:default/user1
   type: service

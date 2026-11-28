@@ -12,7 +12,8 @@ metadata:
   annotations:
     backstage.io/kubernetes-label-selector: 'app=sample-blog'
     backstage.io/kubernetes-namespace: sample-blog
+    backstage.io/techdocs-entity: component:default/sample-techdocs-5
 spec:
   type: website
-  owner: user:default/bkuser1
+  owner: user:default/user1
   lifecycle: production

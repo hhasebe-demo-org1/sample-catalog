@@ -61,7 +61,6 @@ metadata:
   description: 'TechDocs Sample #5'
   annotations:
     backstage.io/techdocs-ref: dir:./docs5
-    backstage.io/techdocs-entity: component:samples/test-techdoc
   labels:
     isPrivate: "true"
 spec:
