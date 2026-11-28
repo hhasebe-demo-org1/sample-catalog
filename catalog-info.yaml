@@ -9,5 +9,5 @@ spec:
     - ./tech-docs/catalog-info.yaml
     - ./apis/**/api.yaml
     - ./websites/**/website.yaml
-    - ./resources/**/resource.yaml
+    - ./groups/**/group.yaml
     - ./templates/**/template.yaml
