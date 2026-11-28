@@ -11,3 +11,4 @@ spec:
     - ./websites/**/website.yaml
     - ./groups/**/group.yaml
     - ./templates/**/template.yaml
+    - ./ai-assets/**/catalog-info.yaml
