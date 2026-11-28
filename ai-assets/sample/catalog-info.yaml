@@ -4,7 +4,7 @@ metadata:
   name: python-testing-skill
   namespace: default
 spec:
-  type: ai-skill
+  type: skill
   owner: team-ai
   lifecycle: production
 ---
