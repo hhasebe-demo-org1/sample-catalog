@@ -1,0 +1,70 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sample-techdocs-1
+  description: 'TechDocs Sample #1'
+  annotations:
+    backstage.io/techdocs-ref: dir:./docs1
+  labels:
+    isPublic: "true"
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:default/user1
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sample-techdocs-2
+  description: 'TechDocs Sample #2'
+  annotations:
+    backstage.io/techdocs-ref: dir:./docs2
+  labels:
+    ispublic: "true"
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:default/user1
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sample-techdocs-3
+  description: 'TechDocs Sample #3'
+  annotations:
+    backstage.io/techdocs-ref: dir:./docs3
+  labels:
+    isPrivate: "true"
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:default/user1
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sample-techdocs-4
+  description: 'TechDocs Sample #4'
+  annotations:
+    backstage.io/techdocs-ref: dir:./docs4
+  labels:
+    isPrivate: "true"
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:default/user1
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sample-techdocs-5
+  description: 'TechDocs Sample #5'
+  annotations:
+    backstage.io/techdocs-ref: dir:./docs5
+    backstage.io/techdocs-entity: component:samples/test-techdoc
+  labels:
+    isPrivate: "true"
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:default/user1

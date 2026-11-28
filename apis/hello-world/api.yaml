@@ -1,0 +1,38 @@
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: hello-world-api
+  title: Hello World API
+  description: A simple API to say hello and retrieve greetings.
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: guest
+  definition: |
+    openapi: 3.0.1
+    info:
+      title: Hello World Service
+      version: 1.0.0
+      description: This API provides standard greeting endpoints for testing and onboarding.
+    paths:
+      /greet:
+        get:
+          summary: Returns a friendly greeting
+          parameters:
+            - name: name
+              in: query
+              required: false
+              schema:
+                type: string
+                default: World
+          responses:
+            '200':
+              description: Successful response containing the greeting message.
+              content:
+                application/json:
+                  schema:
+                    type: object
+                    properties:
+                      message:
+                        type: string
+                        example: "Hello, World!"
