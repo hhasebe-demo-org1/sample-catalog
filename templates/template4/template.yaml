@@ -48,7 +48,7 @@ spec:
       if: ${{ failure() }}
       action: debug:log
       input:
-        message: Template execution failed
+        message: ❌❌❌ TEMPLATE EXECUTION FAILED ❌❌❌
 
     # Always runs, regardless of success or failure
     - id: finally
