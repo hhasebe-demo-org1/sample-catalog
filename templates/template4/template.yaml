@@ -1,0 +1,64 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: template4
+  title: Template4 (failure() / always() sample)
+  description: |
+    Sample template that uses failure() to display
+    "Template execution failed" when a step fails
+spec:
+  owner: user:default/user1
+  type: service
+
+  parameters:
+    - title: Execution options
+      properties:
+        forceFailure:
+          title: Force a step to fail
+          description: If checked, fetches a non-existent entity so that the step fails
+          type: boolean
+          default: true
+
+  steps:
+    # Normal processing
+    - id: start
+      name: Start
+      action: debug:log
+      input:
+        message: Starting template execution
+
+    # When forceFailure is true, fetch a non-existent entity to make the step fail
+    - id: fetch
+      name: Fetch entity
+      if: ${{ parameters.forceFailure }}
+      action: catalog:fetch
+      input:
+        entityRef: component:default/this-entity-does-not-exist
+
+    # Runs only if all previous steps succeeded (skipped on failure)
+    - id: success
+      name: Success
+      action: debug:log
+      input:
+        message: Template execution succeeded
+
+    # Runs only if any previous step failed
+    - id: notify-failure
+      name: Template execution failed
+      if: ${{ failure() }}
+      action: debug:log
+      input:
+        message: Template execution failed
+
+    # Always runs, regardless of success or failure
+    - id: finally
+      name: Cleanup
+      if: ${{ always() }}
+      action: debug:log
+      input:
+        message: Cleanup executed (runs regardless of success or failure)
+
+  output:
+    text:
+      - title: Result
+        content: Template execution succeeded
