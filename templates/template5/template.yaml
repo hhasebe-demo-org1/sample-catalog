@@ -1,0 +1,123 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: private-skeleton-with-user-permission
+  title: Scaffold from Private Repository (with User Permission Check)
+  description: >
+    Reads the source repository and creates the new repository using the
+    signed-in user's own GitHub token. Users without access to the source
+    repository will fail at the fetch step.
+  tags:
+    - github
+    - recommended
+spec:
+  owner: group:default/platform-team
+  type: service
+
+  parameters:
+    - title: Template Source
+      required:
+        - sourceRepo
+        - sourceBranch
+      properties:
+        sourceRepo:
+          title: Source Repository
+          type: string
+          description: Private repository that contains the skeleton
+          ui:field: RepoUrlPicker
+          ui:options:
+            allowedHosts:
+              - github.com
+            allowedOwners:
+              - my-org            # Replace with your organization name
+            requestUserCredentials:
+              secretsKey: USER_OAUTH_TOKEN
+              additionalScopes:
+                github:
+                  - repo          # Required to read/write private repositories
+        sourceBranch:
+          title: Branch
+          type: string
+          default: main
+        sourcePath:
+          title: Skeleton Path
+          type: string
+          default: skeleton
+
+    - title: New Repository
+      required:
+        - name
+        - owner
+        - repoUrl
+      properties:
+        name:
+          title: Component Name
+          type: string
+          pattern: '^[a-z0-9]([a-z0-9-]*[a-z0-9])?$'
+          ui:autofocus: true
+        description:
+          title: Description
+          type: string
+        owner:
+          title: Owner
+          type: string
+          ui:field: OwnerPicker
+          ui:options:
+            catalogFilter:
+              kind: Group
+        repoUrl:
+          title: Repository Location
+          type: string
+          ui:field: RepoUrlPicker
+          ui:options:
+            allowedHosts:
+              - github.com
+            allowedOwners:
+              - my-org            # Replace with your organization name
+            requestUserCredentials:
+              secretsKey: USER_OAUTH_TOKEN
+              additionalScopes:
+                github:
+                  - repo
+                  - workflow
+
+  steps:
+    # 1. Read the source with the user's own token (fails here if the user has no access)
+    - id: fetch
+      name: Fetch Source (as User)
+      action: fetch:template
+      input:
+        url: https://${{ (parameters.sourceRepo | parseRepoUrl).host }}/${{ (parameters.sourceRepo | parseRepoUrl).owner }}/${{ (parameters.sourceRepo | parseRepoUrl).repo }}/tree/${{ parameters.sourceBranch }}/${{ parameters.sourcePath }}
+        token: ${{ secrets.USER_OAUTH_TOKEN }}
+        values:
+          name: ${{ parameters.name }}
+          description: ${{ parameters.description }}
+          owner: ${{ parameters.owner }}
+          repoUrl: ${{ parameters.repoUrl }}
+
+    # 2. Create the repository with the user's own token (the user becomes the creator)
+    - id: publish
+      name: Publish to GitHub (as User)
+      action: publish:github
+      input:
+        repoUrl: ${{ parameters.repoUrl }}
+        description: ${{ parameters.description }}
+        defaultBranch: main
+        repoVisibility: private
+        token: ${{ secrets.USER_OAUTH_TOKEN }}
+
+    # 3. Register the new component in the catalog
+    - id: register
+      name: Register in Catalog
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps.publish.output.repoContentsUrl }}
+        catalogInfoPath: /catalog-info.yaml
+
+  output:
+    links:
+      - title: Repository
+        url: ${{ steps.publish.output.remoteUrl }}
+      - title: Open in Catalog
+        icon: catalog
+        entityRef: ${{ steps.register.output.entityRef }}
