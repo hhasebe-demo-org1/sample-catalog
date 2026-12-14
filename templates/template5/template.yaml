@@ -29,7 +29,7 @@ spec:
             allowedHosts:
               - github.com
             allowedOwners:
-              - my-org            # Replace with your organization name
+              - hhasebe-demo-org1            # Replace with your organization name
             requestUserCredentials:
               secretsKey: USER_OAUTH_TOKEN
               additionalScopes:
@@ -73,7 +73,7 @@ spec:
             allowedHosts:
               - github.com
             allowedOwners:
-              - my-org            # Replace with your organization name
+              - hhasebe-demo-org1            # Replace with your organization name
             requestUserCredentials:
               secretsKey: USER_OAUTH_TOKEN
               additionalScopes:
