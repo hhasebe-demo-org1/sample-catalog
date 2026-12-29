@@ -5,8 +5,8 @@
       "links": [
         { "iconUrl": "catalog", "label": "ソフトウェアカタログ", "url": "/catalog" },
         { "iconUrl": "docs", "label": "TechDocs", "url": "/docs" },
-        { "iconUrl": "github", "label": "GitHub Org", "url": "https://github.com/your-org" },
-        { "iconUrl": "https://img.icons8.com/ios/50/link--v1.png", "label": "社内ポータル", "url": "https://portal.example.com" }
+        { "iconUrl": "github", "label": "GitHub Org", "url": "https://github.com/hhasebe-demo-org1" },
+        { "iconUrl": "link", "label": "社内ポータル", "url": "https://redhat.com" }
       ]
     },
     {
