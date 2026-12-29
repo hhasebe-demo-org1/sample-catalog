@@ -1,0 +1,20 @@
+[
+    {
+      "title": "社内リンク",
+      "isExpanded": true,
+      "links": [
+        { "iconUrl": "catalog", "label": "ソフトウェアカタログ", "url": "/catalog" },
+        { "iconUrl": "docs", "label": "TechDocs", "url": "/docs" },
+        { "iconUrl": "github", "label": "GitHub Org", "url": "https://github.com/your-org" },
+        { "iconUrl": "https://img.icons8.com/ios/50/link--v1.png", "label": "社内ポータル", "url": "https://portal.example.com" }
+      ]
+    },
+    {
+      "title": "運用",
+      "isExpanded": false,
+      "links": [
+        { "iconUrl": "dashboard", "label": "監視ダッシュボード", "url": "https://grafana.example.com" },
+        { "iconUrl": "help", "label": "運用手順書", "url": "https://docs.example.com/runbook" }
+      ]
+    }
+  ]
