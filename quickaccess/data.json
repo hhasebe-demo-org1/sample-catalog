@@ -16,5 +16,13 @@
         { "iconUrl": "dashboard", "label": "監視ダッシュボード", "url": "https://grafana.example.com" },
         { "iconUrl": "help", "label": "運用手順書", "url": "https://docs.example.com/runbook" }
       ]
+    },
+    {
+      "title": "Developer Tools",
+      "isExpanded": false,
+      "links": [
+        { "iconUrl": "link", "label": "Eclipse IDE", "url": "https://www.eclipse.org/downloads/packages/" },
+        { "iconUrl": "link", "label": "Visual Studio Code", "url": "https://code.visualstudio.com/download" }
+      ]
     }
   ]
